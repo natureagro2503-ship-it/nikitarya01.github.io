@@ -450,136 +450,124 @@ SIYARYA_CORE_SYS // UNIVERSAL TIMELINE REGISTER LOCK // DECAY INDEX: UNMEASURABL
         }
 </script>
     <script type="module">
-        import * as THREE from 'https://unpkg.com';
+        import * as THREE from 'https://jsdelivr.net';
 
-        // 1. Scene & Camera Setup
         const canvas = document.getElementById('earth-canvas');
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.z = 3.1;
+        camera.position.z = window.innerWidth < 600 ? 3.4 : 3.0;
 
         const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-        // 2. Earth Sphere with Textures
-        const textureLoader = new THREE.TextureLoader();
+        // Earth Group
         const earthGroup = new THREE.Group();
         earthGroup.rotation.z = 23.5 * (Math.PI / 180);
         scene.add(earthGroup);
 
-        const earthGeo = new THREE.SphereGeometry(1.15, 64, 64);
+        // High-Res Earth Textures (jsDelivr CDN - fast & reliable on mobile)
+        const loader = new THREE.TextureLoader();
+        loader.setCrossOrigin('anonymous');
+
+        const earthGeo = new THREE.SphereGeometry(1.35, 64, 64);
         const earthMat = new THREE.MeshPhongMaterial({
-            map: textureLoader.load('https://unpkg.com'),
-            bumpMap: textureLoader.load('https://unpkg.com'),
-            bumpScale: 0.035,
-            specularMap: textureLoader.load('https://unpkg.com'),
-            specular: new THREE.Color(0x1a4b6e),
-            shininess: 18
+            map: loader.load('https://jsdelivr.net'),
+            bumpMap: loader.load('https://jsdelivr.net'),
+            bumpScale: 0.04,
+            specular: new THREE.Color(0x226688),
+            shininess: 22
         });
         const earthMesh = new THREE.Mesh(earthGeo, earthMat);
         earthGroup.add(earthMesh);
 
-        // Subtle Cyan Holographic Atmosphere Glow
-        const atmosGeo = new THREE.SphereGeometry(1.2, 64, 64);
+        // Glowing Cyan Hologram Atmosphere Ring
+        const atmosGeo = new THREE.SphereGeometry(1.42, 64, 64);
         const atmosMat = new THREE.MeshBasicMaterial({
             color: 0x00ffcc,
             transparent: true,
-            opacity: 0.07,
+            opacity: 0.12,
             side: THREE.BackSide
         });
-        const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat);
-        earthGroup.add(atmosMesh);
+        earthGroup.add(new THREE.Mesh(atmosGeo, atmosMat));
 
-        // 3. Starfield Particles
+        // Starfield
         const starGeo = new THREE.BufferGeometry();
-        const starCount = 1800;
-        const starPositions = new Float32Array(starCount * 3);
+        const starCount = 1500;
+        const starPos = new Float32Array(starCount * 3);
         for (let i = 0; i < starCount * 3; i++) {
-            starPositions[i] = (Math.random() - 0.5) * 40;
+            starPos[i] = (Math.random() - 0.5) * 35;
         }
-        starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-        const starMat = new THREE.PointsMaterial({ color: 0x8ab8ee, size: 0.04, transparent: true, opacity: 0.8 });
-        const stars = new THREE.Points(starGeo, starMat);
+        starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+        const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x8ab8ee, size: 0.05 }));
         scene.add(stars);
 
-        // 4. Lighting
-        const ambientLight = new THREE.AmbientLight(0x182b49, 1.4);
-        scene.add(ambientLight);
-
-        const sunLight = new THREE.DirectionalLight(0xffffff, 2.4);
-        sunLight.position.set(5, 3, 5);
+        // Brighter Lighting so Earth stands out clearly
+        scene.add(new THREE.AmbientLight(0x2a4a7a, 1.8));
+        const sunLight = new THREE.DirectionalLight(0xffffff, 2.8);
+        sunLight.position.set(4, 2, 5);
         scene.add(sunLight);
 
-        const cyanRimLight = new THREE.PointLight(0x00ffcc, 2.5, 12);
-        cyanRimLight.position.set(-3, -2, 2.5);
-        scene.add(cyanRimLight);
+        const cyanLight = new THREE.PointLight(0x00ffcc, 3.0, 15);
+        cyanLight.position.set(-3, -2, 3);
+        scene.add(cyanLight);
 
-        // 5. Interactive 3D HUD Tilt & Camera Parallax
+        // 3D Tilt (Desktop Mouse + Mobile Gyroscope)
         const hud = document.querySelector('.container');
-        let targetMouseX = 0;
-        let targetMouseY = 0;
-        let isWarping = false;
+        let targetX = 0, targetY = 0, isWarping = false;
 
         document.addEventListener('mousemove', (e) => {
-            if (isWarping) return;
-            const normX = (e.clientX / window.innerWidth) - 0.5;
-            const normY = (e.clientY / window.innerHeight) - 0.5;
-
-            targetMouseX = normX;
-            targetMouseY = normY;
-
-            hud.style.transform = `rotateY(${normX * 7}deg) rotateX(${-normY * 7}deg)`;
+            if (isWarping || !hud) return;
+            targetX = (e.clientX / window.innerWidth) - 0.5;
+            targetY = (e.clientY / window.innerHeight) - 0.5;
+            hud.style.transform = `rotateY(${targetX * 8}deg) rotateX(${-targetY * 8}deg)`;
         });
 
-        document.addEventListener('mouseleave', () => {
-            if (!isWarping) hud.style.transform = `rotateY(0deg) rotateX(0deg)`;
+        window.addEventListener('deviceorientation', (e) => {
+            if (isWarping || !hud || e.gamma === null) return;
+            const tiltX = Math.max(-25, Math.min(25, e.gamma)) / 50;
+            const tiltY = Math.max(-25, Math.min(25, e.beta - 45)) / 50;
+            targetX = tiltX;
+            targetY = tiltY;
+            hud.style.transform = `rotateY(${tiltX * 10}deg) rotateX(${-tiltY * 10}deg)`;
         });
 
-        // 6. Access Vault 3D Warp Transition
+        // Vault Warp Transition
         const vaultBtn = document.querySelector('.btn-link');
         if (vaultBtn) {
             vaultBtn.addEventListener('click', (e) => {
-                const targetUrl = vaultBtn.getAttribute('href');
-                if (!targetUrl || targetUrl === '#') return;
-
+                const url = vaultBtn.getAttribute('href');
+                if (!url || url === '#') return;
                 e.preventDefault();
                 isWarping = true;
-                hud.classList.add('warping');
-
-                setTimeout(() => {
-                    window.location.href = targetUrl;
-                }, 750);
+                if (hud) hud.classList.add('warping');
+                setTimeout(() => { window.location.href = url; }, 750);
             });
         }
 
-        // 7. Animation Loop
+        // Animation Loop
         function animate() {
             requestAnimationFrame(animate);
-
-            earthMesh.rotation.y += 0.0018;
-            stars.rotation.y -= 0.0002;
+            earthMesh.rotation.y += 0.0025;
+            stars.rotation.y -= 0.0003;
 
             if (isWarping) {
-                camera.position.z += (1.15 - camera.position.z) * 0.06;
-                earthMesh.rotation.y += 0.02;
+                camera.position.z += (1.2 - camera.position.z) * 0.06;
+                earthMesh.rotation.y += 0.025;
             } else {
-                camera.position.x += (targetMouseX * 0.6 - camera.position.x) * 0.05;
-                camera.position.y += (-targetMouseY * 0.6 - camera.position.y) * 0.05;
+                camera.position.x += (targetX * 0.6 - camera.position.x) * 0.05;
+                camera.position.y += (-targetY * 0.6 - camera.position.y) * 0.05;
                 camera.lookAt(scene.position);
             }
-
             renderer.render(scene, camera);
         }
         animate();
 
-        // 8. Responsive Resize
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
     </script>
-
 </body>
 </html>
