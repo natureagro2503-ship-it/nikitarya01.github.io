@@ -64,16 +64,13 @@
             max-width: 900px;
             width: 92%;
             margin: 40px auto;
-            background: var(--panel-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
+            background: rgba(5, 14, 28, 0.42); /* More transparent so Earth is clearly visible behind text */
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
             padding: 40px;
             border-radius: 6px;
-            border: 1px solid rgba(0, 255, 204, 0.45);
-            box-shadow: 
-                0 25px 60px rgba(0, 0, 0, 0.85),
-                0 0 35px rgba(0, 255, 204, 0.15),
-                inset 0 0 20px rgba(0, 255, 204, 0.08);
+            border: 1px solid rgba(0, 255, 204, 0.5);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85), 0 0 35px rgba(0, 255, 204, 0.2);
             position: relative;
             transform-style: preserve-3d;
             transition: transform 0.15s ease-out, opacity 0.8s ease;
