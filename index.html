@@ -7,18 +7,20 @@
     <meta name="description" content="The absolute structural and mechanical alignment of Nikitarya from cosmic initialization to core planet decommissioning.">
     <style>
         :root {
-            --bg-dark: #02050a;
+            --bg-dark: #03070d;
             --accent-cyan: #00ffcc;
             --accent-blue: #14437b;
             --accent-amber: #ffaa00;
             --text-light: #d2e6ff;
+            --panel-bg: rgba(6, 17, 33, 0.95);
         }
-
-        * { box-sizing: border-box; }
-
         body {
             font-family: 'Courier New', Courier, monospace;
             background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(rgba(20, 67, 123, 0.15) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 67, 123, 0.15) 1px, transparent 1px);
+            background-size: 25px 25px;
             color: var(--text-light);
             margin: 0;
             padding: 0;
@@ -26,217 +28,193 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            overflow-x: hidden;
-            perspective: 1200px;
         }
-
-        /* Full-Screen Space & Starfield Background */
-        .space-bg {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background:
-                radial-gradient(1.5px 1.5px at 15% 20%, #ffffff 100%, transparent),
-                radial-gradient(1px 1px at 75% 15%, #00ffcc 100%, transparent),
-                radial-gradient(2px 2px at 85% 65%, #ffffff 100%, transparent),
-                radial-gradient(1px 1px at 25% 80%, #8ab8ee 100%, transparent),
-                radial-gradient(1.5px 1.5px at 50% 10%, #ffffff 100%, transparent),
-                radial-gradient(circle at 50% 35%, #061830 0%, #010308 85%);
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        /* Massive Realistic Revolving Planet */
-        .earth-3d {
-            position: fixed;
-            width: 145vmax;
-            height: 145vmax;
-            left: 50%;
-            top: 48%;
-            margin-left: -72.5vmax;
-            margin-top: -72.5vmax;
-            border-radius: 50%;
-            /* Layered realistic continents, clouds & ocean curvature */
-            background-color: #072c54;
-            background-image:
-                /* Atmospheric Limb Glow & Day/Night Shadow */
-                radial-gradient(circle at 32% 28%, rgba(120, 230, 255, 0.25) 0%, rgba(10, 60, 120, 0.1) 45%, rgba(1, 4, 12, 0.94) 76%),
-                /* Continents & Cloud Swirls (Lightweight Inline SVG Pattern) */
-                url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='%23187a68' opacity='0.65'%3E%3Cpath d='M65,65 Q110,40 155,75 T210,120 Q175,165 130,150 T65,110 Z'/%3E%3Cpath d='M280,45 Q350,30 410,65 T470,135 Q420,185 365,165 T295,115 Z'/%3E%3Cpath d='M160,185 Q210,175 235,215 T195,265 Q150,250 160,185 Z'/%3E%3Cpath d='M445,190 Q510,180 545,220 T495,265 Q440,250 445,190 Z'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.18'%3E%3Cellipse cx='140' cy='85' rx='75' ry='14' transform='rotate(-12 140 85)'/%3E%3Cellipse cx='380' cy='110' rx='95' ry='18' transform='rotate(8 380 110)'/%3E%3Cellipse cx='260' cy='210' rx='85' ry='12' transform='rotate(-6 260 210)'/%3E%3C/g%3E%3C/svg%3E");
-            background-size: 100% 100%, 900px 450px;
-            background-repeat: no-repeat, repeat-x;
-            box-shadow:
-                inset -70px -50px 140px rgba(0, 0, 0, 0.96),
-                inset 25px 25px 80px rgba(0, 255, 204, 0.4),
-                0 0 95px rgba(0, 200, 255, 0.35),
-                0 0 180px rgba(0, 255, 204, 0.15);
-            animation: spinPlanet 45s linear infinite;
-            transform: rotateZ(-23.5deg);
-        }
-
-        /* Subtle Orbital Grid Ring Around Planet */
-        .earth-3d::after {
-            content: '';
-            position: absolute;
-            inset: -4%;
-            border-radius: 50%;
-            border: 1px solid rgba(0, 255, 204, 0.25);
-            box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
-        }
-
-        @keyframes spinPlanet {
-            0% { background-position: 0 0, 0px 0px; }
-            100% { background-position: 0 0, 900px 0px; }
-        }
-
-
-        @keyframes spinRing {
-            0% { transform: rotateX(72deg) rotateZ(0deg); }
-            100% { transform: rotateX(72deg) rotateZ(360deg); }
-        }
-
-        /* 3D Glass HUD Container */
         .container {
             max-width: 900px;
-            width: 92%;
-            margin: 35px auto;
-            background: rgba(4, 12, 24, 0.42);
-            backdrop-filter: blur(5px);
-            -webkit-backdrop-filter: blur(5px);
-            padding: 30px;
-            border-radius: 6px;
-            border: 1px solid rgba(0, 255, 204, 0.5);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 25px rgba(0, 255, 204, 0.15);
+            width: 95%;
+            margin: 40px auto;
+            background: var(--panel-bg);
+            padding: 40px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-cyan);
+            box-shadow: 0 0 35px rgba(0, 255, 204, 0.15);
             position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.2s ease-out, opacity 0.6s ease;
+            overflow: hidden;
         }
-
-        .container.warping {
-            transform: scale(1.2) translateZ(150px) !important;
-            opacity: 0;
+        /* Scanning Laser Line Matrix */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            animation: scan 6s linear infinite;
         }
-
-        .header-section { text-align: center; margin-bottom: 25px; transform: translateZ(30px); }
-
+        @keyframes scan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
         h1 {
-            font-size: 3rem;
+            font-size: 3.5rem;
             color: var(--accent-cyan);
             margin: 0;
             text-transform: uppercase;
-            letter-spacing: 6px;
-            text-shadow: 0 4px 15px rgba(0, 255, 204, 0.5);
+            letter-spacing: 8px;
+            text-shadow: 0 0 15px rgba(0, 255, 204, 0.4);
         }
-
-        .sys-status { font-size: 0.75rem; color: #8ab8ee; margin-top: 6px; letter-spacing: 2px; }
-
-        /* 3D Floating Photo Frame */
+        .sys-status {
+            font-size: 0.8rem;
+            color: #79a6db;
+            margin-top: 5px;
+            letter-spacing: 2px;
+        }
         .photo-frame {
             width: 100%;
-            max-width: 460px;
-            margin: 0 auto 30px auto;
-            border: 1px solid var(--accent-cyan);
+            max-width: 480px;
+            margin: 0 auto 35px auto;
+            border: 1px dashed var(--accent-cyan);
             padding: 8px;
-            background: rgba(4, 9, 18, 0.7);
-            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 255, 204, 0.25);
-            transform: translateZ(45px);
+            background: rgba(4, 9, 18, 0.8);
         }
-
-        .photo-frame img { width: 100%; height: auto; display: block; }
-
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
         .statement-box {
-            background: rgba(4, 10, 20, 0.75);
+            background: rgba(4, 9, 18, 0.8);
             border-left: 4px solid var(--accent-cyan);
-            padding: 18px;
-            margin: 22px 0;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            transform: translateZ(20px);
-        }
-
-        .timeline-panel {
-            background: rgba(4, 10, 20, 0.78);
-            border: 1px solid rgba(0, 255, 204, 0.3);
             padding: 20px;
             margin: 25px 0;
-            border-radius: 4px;
-            transform: translateZ(25px);
+            font-size: 1rem;
+            line-height: 1.6;
+            border-radius: 0 4px 4px 0;
         }
-
+        
+        /* Cosmic Deep Timeline Panel */
+        .timeline-panel {
+            background: rgba(4, 9, 18, 0.95);
+            border: 1px solid var(--accent-blue);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
         .panel-title {
             color: var(--accent-cyan);
             font-weight: bold;
-            font-size: 1rem;
-            margin-bottom: 18px;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
             text-transform: uppercase;
             letter-spacing: 2px;
             border-bottom: 1px solid var(--accent-blue);
             padding-bottom: 8px;
         }
+        .timeline-track {
+            position: relative;
+            padding: 10px 0;
+            margin: 20px 0;
+        }
+        .timeline-line {
+            height: 4px;
+            background: #14437b;
+            width: 100%;
+            border-radius: 2px;
+            position: relative;
+        }
+        .timeline-progress {
+            height: 100%;
+            background: var(--accent-cyan);
+            width: 65%; /* Represents current placement in earth history */
+            position: absolute;
+            top: 0; left: 0;
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+        .node-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        .time-node {
+            font-size: 0.75rem;
+            text-align: center;
+            width: 30%;
+        }
+        .time-node strong {
+            display: block;
+            color: #ffffff;
+            margin-bottom: 3px;
+        }
+        .time-node.active strong {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 5px rgba(0, 255, 204, 0.5);
+        }
+        .time-node.end strong {
+            color: var(--accent-amber);
+        }
 
-        .timeline-track { position: relative; padding: 10px 0; margin: 15px 0; }
-        .timeline-line { height: 4px; background: #14437b; width: 100%; border-radius: 2px; position: relative; }
-        .timeline-progress { height: 100%; background: var(--accent-cyan); width: 65%; position: absolute; top: 0; left: 0; box-shadow: 0 0 10px var(--accent-cyan); }
-
-        .node-container { display: flex; justify-content: space-between; margin-top: 12px; }
-        .time-node { font-size: 0.75rem; text-align: center; width: 31%; }
-        .time-node strong { display: block; color: #fff; margin-bottom: 3px; }
-        .time-node.active strong { color: var(--accent-cyan); }
-        .time-node.end strong { color: var(--accent-amber); }
-
+        /* Live Matrix Metrics Layout */
         .live-metrics {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
-            margin-top: 20px;
-            transform-style: preserve-3d;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
         }
-
         .metric-card {
-            background: rgba(12, 38, 72, 0.35);
-            border: 1px solid rgba(0, 255, 204, 0.25);
-            padding: 14px;
-            border-radius: 3px;
-            transform: translateZ(20px);
+            background: rgba(20, 67, 123, 0.15);
+            border: 1px solid rgba(20, 67, 123, 0.4);
+            padding: 15px;
+            border-radius: 2px;
         }
-
-        .metric-label { font-size: 0.7rem; color: #8ab8ee; text-transform: uppercase; letter-spacing: 1px; }
-        .metric-value { font-size: 1.15rem; font-weight: bold; color: #fff; margin-top: 4px; }
-
-        .nav-container { text-align: center; margin-top: 35px; transform: translateZ(45px); }
-
+        .metric-label {
+            font-size: 0.75rem;
+            color: #79a6db;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .metric-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-top: 4px;
+        }
+        .nav-container {
+            text-align: center;
+            margin-top: 35px;
+        }
         .btn-link {
             display: inline-block;
             color: var(--bg-dark);
             background-color: var(--accent-cyan);
             text-decoration: none;
             font-weight: bold;
-            padding: 14px 34px;
-            border-radius: 3px;
+            padding: 14px 35px;
+            border-radius: 2px;
             letter-spacing: 2px;
             text-transform: uppercase;
-            box-shadow: 0 10px 25px rgba(0, 255, 204, 0.45);
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+            transition: all 0.2s ease;
         }
-
+        .btn-link:hover {
+            background-color: #ffffff;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.6);
+            transform: translateY(-1px);
+        }
         footer {
-            margin-top: 35px;
+            margin-top: 40px;
             text-align: center;
-            font-size: 0.7rem;
-            color: #6c91bf;
-            border-top: 1px solid rgba(20, 67, 123, 0.5);
-            padding-top: 18px;
+            font-size: 0.75rem;
+            color: #4b6f9c;
+            border-top: 1px solid rgba(20, 67, 123, 0.4);
+            padding-top: 20px;
+            letter-spacing: 1px;
         }
     </style>
 </head>
 <body>
-    <div class="space-bg">
-        <div class="earth-3d"></div>
-    </div>
-
-    <!-- 3D Space & Revolving Earth Background -->
-    <canvas id="earth-canvas"></canvas>
-    <div class="grid-overlay"></div>
-
     <div class="container">
         <div class="header-section">
             <h1>Siyarya</h1>
@@ -369,36 +347,5 @@ SIYARYA_CORE_SYS // UNIVERSAL TIMELINE REGISTER LOCK // DECAY INDEX: UNMEASURABL
             }
         }
 </script>
-    <script>
-        const hud = document.querySelector('.container');
-
-        // Desktop Mouse 3D Tilt
-        document.addEventListener('mousemove', (e) => {
-            if (!hud || hud.classList.contains('warping')) return;
-            const x = (e.clientX / window.innerWidth) - 0.5;
-            const y = (e.clientY / window.innerHeight) - 0.5;
-            hud.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
-        });
-
-        // Mobile Phone Gyroscope 3D Tilt
-        window.addEventListener('deviceorientation', (e) => {
-            if (!hud || hud.classList.contains('warping') || e.gamma === null) return;
-            const tiltX = Math.max(-20, Math.min(20, e.gamma)) / 40;
-            const tiltY = Math.max(-20, Math.min(20, e.beta - 45)) / 40;
-            hud.style.transform = `rotateY(${tiltX * 10}deg) rotateX(${-tiltY * 10}deg)`;
-        });
-
-        // Access Core Vault 3D Zoom Transition
-        const vaultBtn = document.querySelector('.btn-link');
-        if (vaultBtn) {
-            vaultBtn.addEventListener('click', (e) => {
-                const url = vaultBtn.getAttribute('href');
-                if (!url || url === '#') return;
-                e.preventDefault();
-                if (hud) hud.classList.add('warping');
-                setTimeout(() => { window.location.href = url; }, 550);
-            });
-        }
-    </script>
 </body>
 </html>
