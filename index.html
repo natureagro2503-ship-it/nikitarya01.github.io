@@ -30,52 +30,65 @@
             perspective: 1200px;
         }
 
-        /* Fast Pure-CSS 3D Revolving Earth in Background */
+        /* Full-Screen Space & Starfield Background */
         .space-bg {
             position: fixed;
             inset: 0;
             z-index: -2;
-            background: radial-gradient(circle at center, #07162b 0%, #010308 85%);
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            background:
+                radial-gradient(1.5px 1.5px at 15% 20%, #ffffff 100%, transparent),
+                radial-gradient(1px 1px at 75% 15%, #00ffcc 100%, transparent),
+                radial-gradient(2px 2px at 85% 65%, #ffffff 100%, transparent),
+                radial-gradient(1px 1px at 25% 80%, #8ab8ee 100%, transparent),
+                radial-gradient(1.5px 1.5px at 50% 10%, #ffffff 100%, transparent),
+                radial-gradient(circle at 50% 35%, #061830 0%, #010308 85%);
             overflow: hidden;
             pointer-events: none;
         }
 
+        /* Massive Realistic Revolving Planet */
         .earth-3d {
-            width: 340px;
-            height: 340px;
+            position: fixed;
+            width: 145vmax;
+            height: 145vmax;
+            left: 50%;
+            top: 48%;
+            margin-left: -72.5vmax;
+            margin-top: -72.5vmax;
             border-radius: 50%;
-            position: relative;
-            background: 
-                radial-gradient(circle at 30% 30%, rgba(0, 255, 204, 0.25), transparent 60%),
-                repeating-linear-gradient(90deg, rgba(0, 255, 204, 0.14) 0px, rgba(0, 255, 204, 0.14) 2px, transparent 2px, transparent 28px),
-                repeating-linear-gradient(0deg, rgba(20, 120, 220, 0.18) 0px, rgba(20, 120, 220, 0.18) 2px, transparent 2px, transparent 28px),
-                radial-gradient(circle at 65% 40%, #0d4b7a 0%, #041326 75%);
-            box-shadow: 
-                inset -35px -25px 60px rgba(0, 0, 0, 0.92),
-                inset 12px 12px 30px rgba(0, 255, 204, 0.35),
-                0 0 65px rgba(0, 255, 204, 0.28);
-            animation: spinEarth 18s linear infinite;
+            /* Layered realistic continents, clouds & ocean curvature */
+            background-color: #072c54;
+            background-image:
+                /* Atmospheric Limb Glow & Day/Night Shadow */
+                radial-gradient(circle at 32% 28%, rgba(120, 230, 255, 0.25) 0%, rgba(10, 60, 120, 0.1) 45%, rgba(1, 4, 12, 0.94) 76%),
+                /* Continents & Cloud Swirls (Lightweight Inline SVG Pattern) */
+                url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' width='600' height='300' viewBox='0 0 600 300'%3E%3Cg fill='%23187a68' opacity='0.65'%3E%3Cpath d='M65,65 Q110,40 155,75 T210,120 Q175,165 130,150 T65,110 Z'/%3E%3Cpath d='M280,45 Q350,30 410,65 T470,135 Q420,185 365,165 T295,115 Z'/%3E%3Cpath d='M160,185 Q210,175 235,215 T195,265 Q150,250 160,185 Z'/%3E%3Cpath d='M445,190 Q510,180 545,220 T495,265 Q440,250 445,190 Z'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='0.18'%3E%3Cellipse cx='140' cy='85' rx='75' ry='14' transform='rotate(-12 140 85)'/%3E%3Cellipse cx='380' cy='110' rx='95' ry='18' transform='rotate(8 380 110)'/%3E%3Cellipse cx='260' cy='210' rx='85' ry='12' transform='rotate(-6 260 210)'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 100% 100%, 900px 450px;
+            background-repeat: no-repeat, repeat-x;
+            box-shadow:
+                inset -70px -50px 140px rgba(0, 0, 0, 0.96),
+                inset 25px 25px 80px rgba(0, 255, 204, 0.4),
+                0 0 95px rgba(0, 200, 255, 0.35),
+                0 0 180px rgba(0, 255, 204, 0.15);
+            animation: spinPlanet 45s linear infinite;
             transform: rotateZ(-23.5deg);
         }
 
-        /* Orbiting Satellite Ring */
+        /* Subtle Orbital Grid Ring Around Planet */
         .earth-3d::after {
             content: '';
             position: absolute;
-            inset: -35px;
+            inset: -4%;
             border-radius: 50%;
-            border: 1px dashed rgba(0, 255, 204, 0.35);
-            transform: rotateX(72deg);
-            animation: spinRing 12s linear infinite;
+            border: 1px solid rgba(0, 255, 204, 0.25);
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
         }
 
-        @keyframes spinEarth {
-            0% { background-position: 0px 0px, 0px 0px, 0px 0px, 0px 0px; }
-            100% { background-position: 0px 0px, 280px 0px, 0px 0px, 0px 0px; }
+        @keyframes spinPlanet {
+            0% { background-position: 0 0, 0px 0px; }
+            100% { background-position: 0 0, 900px 0px; }
         }
+
 
         @keyframes spinRing {
             0% { transform: rotateX(72deg) rotateZ(0deg); }
