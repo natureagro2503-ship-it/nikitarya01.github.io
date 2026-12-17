@@ -6,6 +6,8 @@
     <title>Nikitarya — The Eternal Engineering Matrix</title>
     <meta name="description" content="The absolute structural and mechanical alignment of Nikitarya from cosmic initialization to core planet decommissioning.">
     <style>
+@import url('https://googleapis.com');
+
         :root {
             --bg-dark: #03070d;
             --accent-cyan: #00ffcc;
@@ -212,6 +214,224 @@
             padding-top: 20px;
             letter-spacing: 1px;
         }
+
+
+.vault-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 8, 13, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+  padding: 20px;
+}
+
+.vault-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vault-container {
+  position: relative;
+  z-index: 2;
+  max-width: 580px;
+  width: 100%;
+  background: linear-gradient(145deg, rgba(24, 20, 30, 0.95), rgba(11, 12, 18, 0.98));
+  border: 1px solid rgba(230, 194, 128, 0.35);
+  box-shadow: 0 0 50px rgba(230, 194, 128, 0.12);
+  border-radius: 12px;
+  padding: 36px 32px;
+  color: #f4efe6;
+  text-align: center;
+  transform: translateY(16px);
+  transition: transform 0.45s ease;
+}
+
+.vault-overlay.is-open .vault-container {
+  transform: translateY(0);
+}
+
+.vault-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: transparent;
+  border: none;
+  color: rgba(230, 194, 128, 0.7);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.vault-close:hover {
+  color: #e6c280;
+}
+
+.vault-tag {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #e6c280;
+  border: 1px solid rgba(230, 194, 128, 0.3);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.vault-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #fff8eb;
+}
+
+.vault-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: #a9a29c;
+  margin: 0 0 26px;
+  line-height: 1.6;
+}
+
+.vault-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.vault-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(230, 194, 128, 0.25);
+  color: #b8b0a4;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.vault-tab.active,
+.vault-tab:hover {
+  background: rgba(230, 194, 128, 0.16);
+  border-color: #e6c280;
+  color: #fff8eb;
+}
+
+.vow-panel {
+  display: none;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.65;
+  color: #f7efe2;
+  padding: 18px 12px;
+  border-top: 1px solid rgba(230, 194, 128, 0.15);
+  border-bottom: 1px solid rgba(230, 194, 128, 0.15);
+  animation: fadeInVow 0.4s ease;
+}
+
+.vow-panel.active {
+  display: block;
+}
+
+.vow-signoff {
+  display: block;
+  margin-top: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #e6c280;
+}
+
+.vault-footer {
+  margin-top: 26px;
+}
+
+.spark-button {
+  background: linear-gradient(135deg, #e6c280, #c89646);
+  color: #120e0a;
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  padding: 14px 26px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(230, 194, 128, 0.4);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.spark-button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 35px rgba(230, 194, 128, 0.7);
+}
+
+.spark-button:active {
+  transform: scale(0.97);
+}
+
+.witness-text {
+  margin-top: 14px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #9e968d;
+}
+
+#witness-count {
+  color: #e6c280;
+  font-weight: 600;
+}
+
+#ripple-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fadeInVow {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .vault-container { padding: 28px 20px; }
+  .vault-title { font-size: 28px; }
+  .vow-panel { font-size: 19px; }
+}
+.vault-gallery-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  color: #e6c280;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(230, 194, 128, 0.4);
+  padding-bottom: 3px;
+  transition: all 0.25s ease;
+}
+
+.vault-gallery-link:hover {
+  color: #fff8eb;
+  border-bottom-color: #fff8eb;
+}
     </style>
 </head>
 <body>
@@ -280,7 +500,7 @@
         </div>
 
         <div class="nav-container">
-            <a href="gallery.html" class="btn-link">Access Core Vault ➔</a>
+            <a href="gallery.html" id="open-vault-btn" class="btn-link">Access Core Vault ➔</a>
         </div>
 <footer>
             N
@@ -347,5 +567,138 @@ SIYARYA_CORE_SYS // UNIVERSAL TIMELINE REGISTER LOCK // DECAY INDEX: UNMEASURABL
             }
         }
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const modal = document.getElementById("core-vault-modal");
+  const openBtn = document.getElementById("open-vault-btn");
+  const closeBtn = document.getElementById("close-vault-btn");
+  const tabs = document.querySelectorAll(".vault-tab");
+  const panels = document.querySelectorAll(".vow-panel");
+  const sparkBtn = document.getElementById("spark-btn");
+  const witnessCountEl = document.getElementById("witness-count");
+
+  // Open & Close Vault
+  if (openBtn) {
+    openBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      modal.classList.add("is-open");
+      modal.setAttribute("aria-hidden", "false");
+    });
+  }
+
+  closeBtn.addEventListener("click", () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeBtn.click();
+  });
+
+  // Switch between Arya & Siya Vows
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.target).classList.add("active");
+    });
+  });
+
+  // Golden Ripple & Witness Counter
+  const canvas = document.getElementById("ripple-canvas");
+  const ctx = canvas.getContext("2d");
+  let ripples = [];
+  let count = parseInt(localStorage.getItem("siyarya_witnesses") || "1024", 10);
+  witnessCountEl.textContent = count.toLocaleString();
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeCanvas);
+  resizeCanvas();
+
+  sparkBtn.addEventListener("click", (e) => {
+    const rect = sparkBtn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    // Spawn 3 layered golden shockwaves
+    for (let i = 0; i < 3; i++) {
+      ripples.push({
+        x,
+        y,
+        radius: 10 + i * 18,
+        alpha: 0.9 - i * 0.2,
+        speed: 4.5 - i * 0.5
+      });
+    }
+
+    count += 1;
+    localStorage.setItem("siyarya_witnesses", count);
+    witnessCountEl.textContent = count.toLocaleString();
+  });
+
+  function animateRipples() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ripples.forEach((r, index) => {
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(230, 194, 128, ${r.alpha})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      r.radius += r.speed;
+      r.alpha -= 0.012;
+
+      if (r.alpha <= 0) ripples.splice(index, 1);
+    });
+    requestAnimationFrame(animateRipples);
+  }
+  animateRipples();
+});
+</script>
+<div id="core-vault-modal" class="vault-overlay" aria-hidden="true">
+  <div class="vault-container">
+    <button id="close-vault-btn" class="vault-close" aria-label="Close Vault">✕ CLOSE REGISTER</button>
+    
+    <div class="vault-header">
+      <span class="vault-tag">ENCRYPTED SOUL ARCHIVE // ACCESS GRANTED</span>
+      <h2 class="vault-title">The Vow of Eternal Return</h2>
+      <p class="vault-subtitle">No matter the distance, the era, or the storm—we always find the way back.</p>
+    </div>
+
+    <div class="vault-tabs">
+      <button class="vault-tab active" data-target="vow-arya">ARYA ➔ SIYA</button>
+      <button class="vault-tab" data-target="vow-siya">SIYA ➔ ARYA</button>
+    </div>
+
+    <div class="vault-content">
+      <div id="vow-arya" class="vow-panel active">
+        <p>“Even if the universe scatters us across oceans, lifetimes, and impossible odds, I will spend every breath searching until my soul recognizes yours. Loving you is the only constant I have ever known.”</p>
+        <span class="vow-signoff">— Registered in every lifetime, Arya</span>
+      </div>
+
+      <div id="vow-siya" class="vow-panel">
+        <p>“Every obstacle we survived was only proof that nothing in any timeline can keep us apart. In this life and every life after, my home has always been wherever you are.”</p>
+        <span class="vow-signoff">— Registered in every lifetime, Siya</span>
+      </div>
+    </div>
+
+    <div class="vault-footer">
+      <button id="spark-btn" class="spark-button">
+        <span class="spark-icon">✦</span> SEND A SPARK OF LIGHT TO SIYARYA
+      </button>
+      
+      <a href="gallery.html" class="vault-gallery-link">ENTER VISUAL MEMORY ARCHIVE ➔</a>
+      
+      <p class="witness-text">GLOBAL WITNESSES: <span id="witness-count">1,024</span> SOULS BLESSED THIS UNION</p>
+    </div>
+
+  </div>
+  <canvas id="ripple-canvas"></canvas>
+</div>
 </body>
 </html>
