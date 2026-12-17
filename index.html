@@ -514,7 +514,46 @@ SIYARYA_CORE_SYS // UNIVERSAL TIMELINE REGISTER LOCK // DECAY INDEX: UNMEASURABL
         <span id="musicStatus" style="font-size: 0.8rem; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;">AUDIO: OFF</span>
         <audio id="bgAudio" src="music.mp3" loop></audio>
     </div>
+<div id="core-vault-modal" class="vault-overlay" aria-hidden="true">
+  <div class="vault-container">
+    <button id="close-vault-btn" class="vault-close" aria-label="Close Vault">✕ CLOSE REGISTER</button>
+    
+    <div class="vault-header">
+      <span class="vault-tag">ENCRYPTED SOUL ARCHIVE // ACCESS GRANTED</span>
+      <h2 class="vault-title">The Vow of Eternal Return</h2>
+      <p class="vault-subtitle">No matter the distance, the era, or the storm—we always find the way back.</p>
+    </div>
 
+    <div class="vault-tabs">
+      <button class="vault-tab active" data-target="vow-arya">ARYA ➔ SIYA</button>
+      <button class="vault-tab" data-target="vow-siya">SIYA ➔ ARYA</button>
+    </div>
+
+    <div class="vault-content">
+      <div id="vow-arya" class="vow-panel active">
+        <p>“Even if the universe scatters us across oceans, lifetimes, and impossible odds, I will spend every breath searching until my soul recognizes yours. Loving you is the only constant I have ever known.”</p>
+        <span class="vow-signoff">— Registered in every lifetime, Arya</span>
+      </div>
+
+      <div id="vow-siya" class="vow-panel">
+        <p>“Every obstacle we survived was only proof that nothing in any timeline can keep us apart. In this life and every life after, my home has always been wherever you are.”</p>
+        <span class="vow-signoff">— Registered in every lifetime, Siya</span>
+      </div>
+    </div>
+
+    <div class="vault-footer">
+      <button id="spark-btn" class="spark-button">
+        <span class="spark-icon">✦</span> SEND A SPARK OF LIGHT TO SIYARYA
+      </button>
+      
+      <a href="gallery.html" class="vault-gallery-link">ENTER VISUAL MEMORY ARCHIVE ➔</a>
+      
+      <p class="witness-text">GLOBAL WITNESSES: <span id="witness-count">1,024</span> SOULS BLESSED THIS UNION</p>
+    </div>
+
+  </div>
+  <canvas id="ripple-canvas"></canvas>
+</div>
     <!-- Live Calculation Processing & Audio Control Scripts -->
     <script>
         function runUniversalProcessor() {
@@ -660,45 +699,5 @@ document.addEventListener("DOMContentLoaded", () => {
   animateRipples();
 });
 </script>
-<div id="core-vault-modal" class="vault-overlay" aria-hidden="true">
-  <div class="vault-container">
-    <button id="close-vault-btn" class="vault-close" aria-label="Close Vault">✕ CLOSE REGISTER</button>
-    
-    <div class="vault-header">
-      <span class="vault-tag">ENCRYPTED SOUL ARCHIVE // ACCESS GRANTED</span>
-      <h2 class="vault-title">The Vow of Eternal Return</h2>
-      <p class="vault-subtitle">No matter the distance, the era, or the storm—we always find the way back.</p>
-    </div>
-
-    <div class="vault-tabs">
-      <button class="vault-tab active" data-target="vow-arya">ARYA ➔ SIYA</button>
-      <button class="vault-tab" data-target="vow-siya">SIYA ➔ ARYA</button>
-    </div>
-
-    <div class="vault-content">
-      <div id="vow-arya" class="vow-panel active">
-        <p>“Even if the universe scatters us across oceans, lifetimes, and impossible odds, I will spend every breath searching until my soul recognizes yours. Loving you is the only constant I have ever known.”</p>
-        <span class="vow-signoff">— Registered in every lifetime, Arya</span>
-      </div>
-
-      <div id="vow-siya" class="vow-panel">
-        <p>“Every obstacle we survived was only proof that nothing in any timeline can keep us apart. In this life and every life after, my home has always been wherever you are.”</p>
-        <span class="vow-signoff">— Registered in every lifetime, Siya</span>
-      </div>
-    </div>
-
-    <div class="vault-footer">
-      <button id="spark-btn" class="spark-button">
-        <span class="spark-icon">✦</span> SEND A SPARK OF LIGHT TO SIYARYA
-      </button>
-      
-      <a href="gallery.html" class="vault-gallery-link">ENTER VISUAL MEMORY ARCHIVE ➔</a>
-      
-      <p class="witness-text">GLOBAL WITNESSES: <span id="witness-count">1,024</span> SOULS BLESSED THIS UNION</p>
-    </div>
-
-  </div>
-  <canvas id="ripple-canvas"></canvas>
-</div>
 </body>
 </html>
