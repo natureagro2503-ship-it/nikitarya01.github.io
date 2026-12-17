@@ -779,56 +779,51 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function animate() {
-      // Subtle trail fade for silky orbital paths
-      ctx.fillStyle = "rgba(9, 10, 15, 0.22)";
-      ctx.fillRect(0, 0, width, height);
+      ctx.clearRect(0, 0, width, height);
 
       // Draw drifting starlight
       stars.forEach((s) => {
         s.y -= s.speed;
         if (s.y < 0) s.y = 1;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(230, 194, 128, ${s.alpha})`;
-        ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 225, 160, ${s.alpha + 0.2})`;
+        ctx.arc(s.x * width, s.y * height, s.size * 1.2, 0, Math.PI * 2);
         ctx.fill();
       });
 
-      // Smoothly pull souls closer when user interacts
       const targetConvergence = pointer.active ? 1 : 0;
-      convergence += (targetConvergence - convergence) * 0.04;
+      convergence += (targetConvergence - convergence) * 0.05;
 
-      // Orbit center gently follows pointer or rests at screen center
-      const anchorX = pointer.active ? centerX + (pointer.x - centerX) * 0.35 : centerX;
-      const anchorY = pointer.active ? centerY + (pointer.y - centerY) * 0.35 : centerY;
+      const anchorX = pointer.active ? centerX + (pointer.x - centerX) * 0.4 : centerX;
+      const anchorY = pointer.active ? centerY + (pointer.y - centerY) * 0.4 : centerY;
 
-      // Orbit shrinks from wide distance to eternal embrace
-      const baseRadius = Math.min(width, height) * 0.22;
-      const currentRadius = baseRadius * (1 - convergence * 0.72);
-      angle += 0.012 + convergence * 0.025;
+      // Wider orbit on mobile so the souls circle around your photo frame
+      const baseRadius = Math.min(width, height) * 0.34;
+      const currentRadius = baseRadius * (1 - convergence * 0.75);
+      angle += 0.015 + convergence * 0.03;
 
-      // Arya (Champagne Gold) & Siya (Rose Gold) positions
       const aryaX = anchorX + Math.cos(angle) * currentRadius;
-      const aryaY = anchorY + Math.sin(angle) * (currentRadius * 0.65);
+      const aryaY = anchorY + Math.sin(angle) * (currentRadius * 0.75);
 
       const siyaX = anchorX + Math.cos(angle + Math.PI) * currentRadius;
-      const siyaY = anchorY + Math.sin(angle + Math.PI) * (currentRadius * 0.65);
+      const siyaY = anchorY + Math.sin(angle + Math.PI) * (currentRadius * 0.75);
 
-      // Luminous tether connecting their souls across distance
+      // Luminous golden tether connecting you both
       const tether = ctx.createLinearGradient(aryaX, aryaY, siyaX, siyaY);
-      tether.addColorStop(0, "rgba(230, 194, 128, 0.45)");
-      tether.addColorStop(0.5, `rgba(255, 240, 210, ${0.15 + convergence * 0.55})`);
-      tether.addColorStop(1, "rgba(224, 122, 95, 0.45)");
+      tether.addColorStop(0, "rgba(255, 215, 130, 0.75)");
+      tether.addColorStop(0.5, `rgba(255, 250, 235, ${0.3 + convergence * 0.6})`);
+      tether.addColorStop(1, "rgba(255, 135, 110, 0.75)");
 
       ctx.beginPath();
       ctx.strokeStyle = tether;
-      ctx.lineWidth = 1 + convergence * 1.5;
+      ctx.lineWidth = 1.5 + convergence * 2;
       ctx.moveTo(aryaX, aryaY);
       ctx.lineTo(siyaX, siyaY);
       ctx.stroke();
 
-      // Render both souls
-      drawSoul(aryaX, aryaY, "#e6c280", "rgba(230, 194, 128, 0.35)", 3.5);
-      drawSoul(siyaX, siyaY, "#e07a5f", "rgba(224, 122, 95, 0.35)", 3.5);
+      // Larger, brighter souls visible on phone screens
+      drawSoul(aryaX, aryaY, "#ffd782", "rgba(255, 215, 130, 0.5)", 5);
+      drawSoul(siyaX, siyaY, "#ff876e", "rgba(255, 135, 110, 0.5)", 5);
 
       requestAnimationFrame(animate);
     }
