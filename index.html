@@ -725,15 +725,19 @@ document.addEventListener("DOMContentLoaded", () => {
     let width, height, centerX, centerY;
     let pointer = { x: null, y: null, active: false };
     let angle = 0;
-    let convergence = 0; // 0 = wide orbit (distance), 1 = tight union (aligned)
+    let convergence = 0;
 
-    // Drifting cosmic dust / obstacles between lifetimes
-    const stars = Array.from({ length: 75 }, () => ({
+    // Store recent positions for glowing comet trails
+    const aryaTrail = [];
+    const siyaTrail = [];
+    const maxTrailLength = 18;
+
+    const stars = Array.from({ length: 65 }, () => ({
       x: Math.random(),
       y: Math.random(),
-      size: Math.random() * 1.6 + 0.4,
-      speed: Math.random() * 0.0004 + 0.0001,
-      alpha: Math.random() * 0.5 + 0.2
+      size: Math.random() * 2 + 0.8,
+      speed: Math.random() * 0.0005 + 0.00015,
+      alpha: Math.random() * 0.5 + 0.4
     }));
 
     function resize() {
@@ -745,7 +749,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("resize", resize);
     resize();
 
-    // Track mouse & touch movement
     function updatePointer(x, y) {
       pointer.x = x;
       pointer.y = y;
@@ -754,45 +757,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
     window.addEventListener("touchstart", (e) => {
-      if (e.touches.length > 0) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
+      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     window.addEventListener("touchmove", (e) => {
-      if (e.touches.length > 0) {
-        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
-      }
+      if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
     }, { passive: true });
     window.addEventListener("mouseleave", () => { pointer.active = false; });
     window.addEventListener("touchend", () => { pointer.active = false; });
 
-    function drawSoul(x, y, color, glowColor, radius) {
-      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius * 5);
-      gradient.addColorStop(0, color);
-      gradient.addColorStop(0.35, glowColor);
+    function drawTrail(trail, r, g, b) {
+      for (let i = 0; i < trail.length; i++) {
+        const ratio = (i + 1) / trail.length;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${ratio * 0.55})`;
+        ctx.arc(trail[i].x, trail[i].y, ratio * 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawSoul(x, y, coreColor, midColor, radius) {
+      // Wide vibrant outer aura
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius * 5.5);
+      gradient.addColorStop(0, "#ffffff");
+      gradient.addColorStop(0.22, coreColor);
+      gradient.addColorStop(0.55, midColor);
       gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
 
       ctx.beginPath();
       ctx.fillStyle = gradient;
-      ctx.arc(x, y, radius * 5, 0, Math.PI * 2);
+      ctx.arc(x, y, radius * 5.5, 0, Math.PI * 2);
       ctx.fill();
 
+      // Solid bright inner core
       ctx.beginPath();
-      ctx.fillStyle = "#fffaf0";
-      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.arc(x, y, radius * 0.85, 0, Math.PI * 2);
       ctx.fill();
     }
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw drifting starlight
+      // Brighter golden starlight
       stars.forEach((s) => {
         s.y -= s.speed;
         if (s.y < 0) s.y = 1;
         ctx.beginPath();
-        ctx.fillStyle = `rgba(255, 225, 160, ${s.alpha + 0.2})`;
-        ctx.arc(s.x * width, s.y * height, s.size * 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 220, 140, ${s.alpha})`;
+        ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
         ctx.fill();
       });
 
@@ -802,10 +814,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const anchorX = pointer.active ? centerX + (pointer.x - centerX) * 0.4 : centerX;
       const anchorY = pointer.active ? centerY + (pointer.y - centerY) * 0.4 : centerY;
 
-      // Wider orbit on mobile so the souls circle around your photo frame
       const baseRadius = Math.min(width, height) * 0.34;
       const currentRadius = baseRadius * (1 - convergence * 0.75);
-      angle += 0.015 + convergence * 0.03;
+      angle += 0.016 + convergence * 0.032;
 
       const aryaX = anchorX + Math.cos(angle) * currentRadius;
       const aryaY = anchorY + Math.sin(angle) * (currentRadius * 0.75);
@@ -813,22 +824,32 @@ document.addEventListener("DOMContentLoaded", () => {
       const siyaX = anchorX + Math.cos(angle + Math.PI) * currentRadius;
       const siyaY = anchorY + Math.sin(angle + Math.PI) * (currentRadius * 0.75);
 
-      // Luminous golden tether connecting you both
+      // Update comet trails
+      aryaTrail.push({ x: aryaX, y: aryaY });
+      if (aryaTrail.length > maxTrailLength) aryaTrail.shift();
+
+      siyaTrail.push({ x: siyaX, y: siyaY });
+      if (siyaTrail.length > maxTrailLength) siyaTrail.shift();
+
+      // Bold, unmistakable tether line connecting both souls
       const tether = ctx.createLinearGradient(aryaX, aryaY, siyaX, siyaY);
-      tether.addColorStop(0, "rgba(255, 215, 130, 0.75)");
-      tether.addColorStop(0.5, `rgba(255, 250, 235, ${0.3 + convergence * 0.6})`);
-      tether.addColorStop(1, "rgba(255, 135, 110, 0.75)");
+      tether.addColorStop(0, "rgba(255, 200, 70, 0.95)");
+      tether.addColorStop(0.5, `rgba(255, 245, 220, ${0.55 + convergence * 0.45})`);
+      tether.addColorStop(1, "rgba(255, 95, 125, 0.95)");
 
       ctx.beginPath();
       ctx.strokeStyle = tether;
-      ctx.lineWidth = 1.5 + convergence * 2;
+      ctx.lineWidth = 2.4 + convergence * 2;
       ctx.moveTo(aryaX, aryaY);
       ctx.lineTo(siyaX, siyaY);
       ctx.stroke();
 
-      // Larger, brighter souls visible on phone screens
-      drawSoul(aryaX, aryaY, "#ffd782", "rgba(255, 215, 130, 0.5)", 5);
-      drawSoul(siyaX, siyaY, "#ff876e", "rgba(255, 135, 110, 0.5)", 5);
+      // Render glowing comet tails + high-contrast souls
+      drawTrail(aryaTrail, 255, 200, 70);   // Rich Amber Gold
+      drawTrail(siyaTrail, 255, 95, 125);   // Vivid Rose-Coral Gold
+
+      drawSoul(aryaX, aryaY, "#ffc846", "rgba(255, 185, 40, 0.65)", 7.5);
+      drawSoul(siyaX, siyaY, "#ff5f7d", "rgba(255, 75, 110, 0.65)", 7.5);
 
       requestAnimationFrame(animate);
     }
