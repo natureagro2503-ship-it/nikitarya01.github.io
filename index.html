@@ -462,59 +462,59 @@ body > *:not(#dual-soul-canvas):not(#core-vault-modal) {
             <img src="nikitarya.png" alt="Siyarya Permanent Alignment Blueprint">
         </div>
 
-        <div class="statement-box">
-            <strong>[REGISTRY ENTRY RECORD // IMMUTABLE SYSTEM ARCHITECTURE]:</strong><br><br>
-            Siya and Arya are formally married. It is registered as an absolute, indelible truth that their entities are securely aligned as one. Together, they are mathematically defined across all timelines as <strong>Siyarya</strong>.
+                <div class="statement-box">
+            <strong>[ETERNAL SOUL REGISTER // IMMUTABLE ARCHITECTURE]:</strong><br><br>
+            Across every lifetime, every ocean, and every impossible storm, Nikita and Arya always find their way back to each other. Through countless rebirths and trials, they are formally married—mathematically and eternally defined across all timelines as <strong>Nikitarya</strong>.
         </div>
 
+
         <!-- 🪐 THE DEEP TIME TIMELINE & EQUILIBRIUM ENGINE -->
-        <div class="timeline-panel">
-            <div class="panel-title">⏳ COSMIC TIMELINE CALIBRATION</div>
+                <div class="timeline-panel">
+            <div class="panel-title">⏳ SOUL REINCARNATION CONTINUUM</div>
             
-            <!-- Graphic Track Indicator -->
             <div class="timeline-track">
                 <div class="timeline-line">
                     <div class="timeline-progress"></div>
                 </div>
             </div>
 
-            <!-- Epoch Milestones -->
             <div class="node-container">
                 <div class="time-node">
-                    <strong>-13.8B BCE</strong>
-                    <span style="color: #6c91bf;">Cosmic Initialization (Before Christ / Big Bang)</span>
+                    <strong>COUNTLESS LIVES</strong>
+                    <span style="color: #6c91bf;">Separated by Oceans, Time & Trials</span>
                 </div>
                 <div class="time-node active">
-                    <strong id="live-epoch">2026 CE</strong>
-                    <span style="color: var(--accent-cyan);">Active Alignment Era</span>
+                    <strong id="live-epoch">2026 CE // ALIGNED</strong>
+                    <span style="color: var(--accent-cyan);">Reunited & Formally Married</span>
                 </div>
                 <div class="time-node end">
-                    <strong>+7.5B CE</strong>
-                    <span style="color: var(--accent-amber);">Earth Core Decommission</span>
+                    <strong>∞ NEXT LIFETIMES</strong>
+                    <span style="color: var(--accent-amber);">Guaranteed To Find Each Other Again</span>
                 </div>
             </div>
 
-            <div class="panel-title" style="margin-top: 30px; margin-bottom: 15px;">⚡ REAL-TIME CONTINUUM METRICS</div>
+            <div class="panel-title" style="margin-top: 30px; margin-bottom: 15px;">⚡ REAL-TIME DEVOTION TELEMETRY</div>
             
             <div class="live-metrics">
                 <div class="metric-card">
-                    <div class="metric-label">Structural Frame Load</div>
-                    <div class="metric-value" id="structural-load">0.00 kN</div>
+                    <div class="metric-label">Distance & Obstacles Overcome</div>
+                    <div class="metric-value" id="structural-load">∞ (100% CLEARED)</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-label">Mechanical Rotational Velocity</div>
-                    <div class="metric-value" id="mechanical-velocity">0.00 rad/s</div>
+                    <div class="metric-label">Rebirth Convergence Rate</div>
+                    <div class="metric-value" id="mechanical-velocity">1.0000 // INEVITABLE</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-label">System Structural Elasticity</div>
-                    <div class="metric-value" style="color: var(--accent-cyan);">PERFECT (1.0)</div>
+                    <div class="metric-label">Current Lifetime Pulse</div>
+                    <div class="metric-value" style="color: var(--accent-cyan);" id="lifetime-pulse">SYNCHRONIZED</div>
                 </div>
                 <div class="metric-card">
-                    <div class="metric-label">Stability Coefficient</div>
-                    <div class="metric-value" style="color: var(--accent-cyan);" id="stability-index">100.0000%</div>
+                    <div class="metric-label">Half-Life of Love</div>
+                    <div class="metric-value" style="color: var(--accent-cyan);" id="stability-index">INFINITE (100%)</div>
                 </div>
             </div>
         </div>
+
 
         <div class="nav-container">
             <a href="gallery.html" id="open-vault-btn" class="btn-link">Access Core Vault ➔</a>
@@ -573,23 +573,29 @@ SIYARYA_CORE_SYS // UNIVERSAL TIMELINE REGISTER LOCK // DECAY INDEX: UNMEASURABL
 </div>
     <!-- Live Calculation Processing & Audio Control Scripts -->
     <script>
+                const eras = [
+            "EVERY LIFETIME // FOUND AGAIN",
+            "EVERY DISTANCE // CONQUERED",
+            "2026 CE // FORMALLY UNIFIED",
+            "FUTURE REBIRTHS // LOCKED IN"
+        ];
+        let eraIndex = 0;
+
         function runUniversalProcessor() {
             var now = new Date();
             document.getElementById('live-epoch').textContent = now.getFullYear() + " CE // " + now.toISOString().slice(11, 19);
 
-            var baseLoad = 872.40;
-            var loadFluctuation = (Math.sin(now.getTime() / 2500) * 3.12).toFixed(2);
-            var currentLoad = (parseFloat(baseLoad) + parseFloat(loadFluctuation)).toFixed(2);
-            document.getElementById('structural-load').textContent = currentLoad + " kN";
-
-            var baseVel = 2450.00;
-            var velFluctuation = (Math.cos(now.getTime() / 1800) * 5.85).toFixed(2);
-            var currentVel = (parseFloat(baseVel) + parseFloat(velFluctuation)).toFixed(2);
-            document.getElementById('mechanical-velocity').textContent = currentVel + " rad/s";
-
-            var stabilityNoise = (100 - (Math.random() * 0.00001)).toFixed(4);
-            document.getElementById('stability-index').textContent = stabilityNoise + "%";
+            // Subtle live heartbeat sync percentage
+            var pulseSync = (99.999 + (Math.sin(now.getTime() / 1000) * 0.001)).toFixed(4);
+            document.getElementById('stability-index').textContent = pulseSync + "%";
         }
+
+        // Cycle poetic status every 3.5 seconds
+        setInterval(() => {
+            eraIndex = (eraIndex + 1) % eras.length;
+            const pulseEl = document.getElementById('lifetime-pulse');
+            if (pulseEl) pulseEl.textContent = eras[eraIndex];
+        }, 3500);
 
         setInterval(runUniversalProcessor, 1000);
         runUniversalProcessor();
