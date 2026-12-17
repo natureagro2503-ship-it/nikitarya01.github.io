@@ -432,9 +432,26 @@
   color: #fff8eb;
   border-bottom-color: #fff8eb;
 }
+#dual-soul-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Ensures your existing blueprint & text stay crisp above the stars */
+body > *:not(#dual-soul-canvas):not(#core-vault-modal) {
+  position: relative;
+  z-index: 1;
+}
+
     </style>
 </head>
 <body>
+<canvas id="dual-soul-canvas"></canvas>
+
     <div class="container">
         <div class="header-section">
             <h1>Siyarya</h1>
@@ -698,6 +715,126 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   animateRipples();
 });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const canvas = document.getElementById("dual-soul-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    let width, height, centerX, centerY;
+    let pointer = { x: null, y: null, active: false };
+    let angle = 0;
+    let convergence = 0; // 0 = wide orbit (distance), 1 = tight union (aligned)
+
+    // Drifting cosmic dust / obstacles between lifetimes
+    const stars = Array.from({ length: 75 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      size: Math.random() * 1.6 + 0.4,
+      speed: Math.random() * 0.0004 + 0.0001,
+      alpha: Math.random() * 0.5 + 0.2
+    }));
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      centerX = width / 2;
+      centerY = height / 2;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Track mouse & touch movement
+    function updatePointer(x, y) {
+      pointer.x = x;
+      pointer.y = y;
+      pointer.active = true;
+    }
+
+    window.addEventListener("mousemove", (e) => updatePointer(e.clientX, e.clientY));
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 0) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    window.addEventListener("mouseleave", () => { pointer.active = false; });
+    window.addEventListener("touchend", () => { pointer.active = false; });
+
+    function drawSoul(x, y, color, glowColor, radius) {
+      const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius * 5);
+      gradient.addColorStop(0, color);
+      gradient.addColorStop(0.35, glowColor);
+      gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+      ctx.beginPath();
+      ctx.fillStyle = gradient;
+      ctx.arc(x, y, radius * 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.fillStyle = "#fffaf0";
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function animate() {
+      // Subtle trail fade for silky orbital paths
+      ctx.fillStyle = "rgba(9, 10, 15, 0.22)";
+      ctx.fillRect(0, 0, width, height);
+
+      // Draw drifting starlight
+      stars.forEach((s) => {
+        s.y -= s.speed;
+        if (s.y < 0) s.y = 1;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(230, 194, 128, ${s.alpha})`;
+        ctx.arc(s.x * width, s.y * height, s.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Smoothly pull souls closer when user interacts
+      const targetConvergence = pointer.active ? 1 : 0;
+      convergence += (targetConvergence - convergence) * 0.04;
+
+      // Orbit center gently follows pointer or rests at screen center
+      const anchorX = pointer.active ? centerX + (pointer.x - centerX) * 0.35 : centerX;
+      const anchorY = pointer.active ? centerY + (pointer.y - centerY) * 0.35 : centerY;
+
+      // Orbit shrinks from wide distance to eternal embrace
+      const baseRadius = Math.min(width, height) * 0.22;
+      const currentRadius = baseRadius * (1 - convergence * 0.72);
+      angle += 0.012 + convergence * 0.025;
+
+      // Arya (Champagne Gold) & Siya (Rose Gold) positions
+      const aryaX = anchorX + Math.cos(angle) * currentRadius;
+      const aryaY = anchorY + Math.sin(angle) * (currentRadius * 0.65);
+
+      const siyaX = anchorX + Math.cos(angle + Math.PI) * currentRadius;
+      const siyaY = anchorY + Math.sin(angle + Math.PI) * (currentRadius * 0.65);
+
+      // Luminous tether connecting their souls across distance
+      const tether = ctx.createLinearGradient(aryaX, aryaY, siyaX, siyaY);
+      tether.addColorStop(0, "rgba(230, 194, 128, 0.45)");
+      tether.addColorStop(0.5, `rgba(255, 240, 210, ${0.15 + convergence * 0.55})`);
+      tether.addColorStop(1, "rgba(224, 122, 95, 0.45)");
+
+      ctx.beginPath();
+      ctx.strokeStyle = tether;
+      ctx.lineWidth = 1 + convergence * 1.5;
+      ctx.moveTo(aryaX, aryaY);
+      ctx.lineTo(siyaX, siyaY);
+      ctx.stroke();
+
+      // Render both souls
+      drawSoul(aryaX, aryaY, "#e6c280", "rgba(230, 194, 128, 0.35)", 3.5);
+      drawSoul(siyaX, siyaY, "#e07a5f", "rgba(224, 122, 95, 0.35)", 3.5);
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  });
 </script>
 </body>
 </html>
