@@ -728,15 +728,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    let width, height, centerX, centerY;
+    let width, height;
     let pointer = { x: null, y: null, active: false };
     let angle = 0;
     let convergence = 0;
 
-    // Store recent positions for glowing comet trails
     const aryaTrail = [];
     const siyaTrail = [];
-    const maxTrailLength = 18;
+    const maxTrailLength = 20;
 
     const stars = Array.from({ length: 65 }, () => ({
       x: Math.random(),
@@ -749,8 +748,6 @@ document.addEventListener("DOMContentLoaded", () => {
     function resize() {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      centerX = width / 2;
-      centerY = height / 2;
     }
     window.addEventListener("resize", resize);
     resize();
@@ -782,7 +779,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function drawSoul(x, y, coreColor, midColor, radius) {
-      // Wide vibrant outer aura
       const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius * 5.5);
       gradient.addColorStop(0, "#ffffff");
       gradient.addColorStop(0.22, coreColor);
@@ -794,7 +790,6 @@ document.addEventListener("DOMContentLoaded", () => {
       ctx.arc(x, y, radius * 5.5, 0, Math.PI * 2);
       ctx.fill();
 
-      // Solid bright inner core
       ctx.beginPath();
       ctx.fillStyle = "#ffffff";
       ctx.arc(x, y, radius * 0.85, 0, Math.PI * 2);
@@ -804,7 +799,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Brighter golden starlight
+      // Drifting starlight
       stars.forEach((s) => {
         s.y -= s.speed;
         if (s.y < 0) s.y = 1;
@@ -817,18 +812,34 @@ document.addEventListener("DOMContentLoaded", () => {
       const targetConvergence = pointer.active ? 1 : 0;
       convergence += (targetConvergence - convergence) * 0.05;
 
-      const anchorX = pointer.active ? centerX + (pointer.x - centerX) * 0.4 : centerX;
-      const anchorY = pointer.active ? centerY + (pointer.y - centerY) * 0.4 : centerY;
+      // Locate your exact photo frame on screen so orbs never cross your faces
+      const photoFrame = document.querySelector(".photo-frame");
+      let frameCenterX = width / 2;
+      let frameCenterY = height * 0.38;
+      let radiusX = Math.min(width, height) * 0.36;
+      let radiusY = Math.min(width, height) * 0.36;
 
-      const baseRadius = Math.min(width, height) * 0.34;
-      const currentRadius = baseRadius * (1 - convergence * 0.75);
-      angle += 0.016 + convergence * 0.032;
+      if (photoFrame) {
+        const rect = photoFrame.getBoundingClientRect();
+        frameCenterX = rect.left + rect.width / 2;
+        frameCenterY = rect.top + rect.height / 2;
+        // Pad outside the dashed border so they halo around the frame
+        radiusX = (rect.width / 2) + 18;
+        radiusY = (rect.height / 2) + 18;
+      }
 
-      const aryaX = anchorX + Math.cos(angle) * currentRadius;
-      const aryaY = anchorY + Math.sin(angle) * (currentRadius * 0.75);
+      // When user interacts, converge smoothly at the bottom edge of the photo frame
+      const targetCenterY = frameCenterY + (radiusY * 0.92 * convergence);
+      const currentRadiusX = radiusX * (1 - convergence * 0.82);
+      const currentRadiusY = radiusY * (1 - convergence * 0.94);
 
-      const siyaX = anchorX + Math.cos(angle + Math.PI) * currentRadius;
-      const siyaY = anchorY + Math.sin(angle + Math.PI) * (currentRadius * 0.75);
+      angle += 0.014 + convergence * 0.035;
+
+      const aryaX = frameCenterX + Math.cos(angle) * currentRadiusX;
+      const aryaY = targetCenterY + Math.sin(angle) * currentRadiusY;
+
+      const siyaX = frameCenterX + Math.cos(angle + Math.PI) * currentRadiusX;
+      const siyaY = targetCenterY + Math.sin(angle + Math.PI) * currentRadiusY;
 
       // Update comet trails
       aryaTrail.push({ x: aryaX, y: aryaY });
@@ -837,22 +848,18 @@ document.addEventListener("DOMContentLoaded", () => {
       siyaTrail.push({ x: siyaX, y: siyaY });
       if (siyaTrail.length > maxTrailLength) siyaTrail.shift();
 
-      // Bold, unmistakable tether line connecting both souls
-      const tether = ctx.createLinearGradient(aryaX, aryaY, siyaX, siyaY);
-      tether.addColorStop(0, "rgba(255, 200, 70, 0.95)");
-      tether.addColorStop(0.5, `rgba(255, 245, 220, ${0.55 + convergence * 0.45})`);
-      tether.addColorStop(1, "rgba(255, 95, 125, 0.95)");
+      // Subtle glowing halo ring around your portrait frame
+      if (photoFrame) {
+        ctx.beginPath();
+        ctx.strokeStyle = `rgba(255, 215, 130, ${0.14 + convergence * 0.25})`;
+        ctx.lineWidth = 1;
+        ctx.ellipse(frameCenterX, frameCenterY, radiusX, radiusY, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
 
-      ctx.beginPath();
-      ctx.strokeStyle = tether;
-      ctx.lineWidth = 2.4 + convergence * 2;
-      ctx.moveTo(aryaX, aryaY);
-      ctx.lineTo(siyaX, siyaY);
-      ctx.stroke();
-
-      // Render glowing comet tails + high-contrast souls
-      drawTrail(aryaTrail, 255, 200, 70);   // Rich Amber Gold
-      drawTrail(siyaTrail, 255, 95, 125);   // Vivid Rose-Coral Gold
+      // Render comet tails + souls
+      drawTrail(aryaTrail, 255, 200, 70);
+      drawTrail(siyaTrail, 255, 95, 125);
 
       drawSoul(aryaX, aryaY, "#ffc846", "rgba(255, 185, 40, 0.65)", 7.5);
       drawSoul(siyaX, siyaY, "#ff5f7d", "rgba(255, 75, 110, 0.65)", 7.5);
